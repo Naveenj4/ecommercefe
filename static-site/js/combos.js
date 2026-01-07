@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400 border-none"></i>
                         </div>
                     </div>
-                    <button onclick="window.addComboToCart(${combo.id})" class="btn-primary w-full flex items-center justify-center gap-2 py-3">
+                    <button onclick="window.addComboToCart('${combo.id}')" class="btn-primary w-full flex items-center justify-center gap-2 py-3">
                         <i data-lucide="plus-circle" class="w-5 h-5"></i>
                         Add Combo to Cart
                     </button>
@@ -43,7 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const combo = combos.find(c => c.id === id);
         if (combo) {
             CartManager.addToCart(combo, 1);
-            alert(`Added ${combo.name} to cart!`);
+            if (window.showToast) window.showToast(`Added ${combo.name} to cart!`);
+            if (window.updateNavbar) window.updateNavbar();
         }
     };
 

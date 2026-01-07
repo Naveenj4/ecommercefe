@@ -40,6 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
         lastScroll = window.scrollY;
     });
 
+    // 4. Cart Update Listener
+    window.addEventListener('cartUpdated', () => {
+        updateNavbar();
+    });
+
     // 4. Global Actions
     window.addToCart = (id, quantity = 1, weight = null) => {
         const allProducts = JSON.parse(localStorage.getItem('products') || '[]');
@@ -148,4 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => toast.remove(), 500);
         }, 3000);
     }
+
+    // Expose to window
+    window.showToast = showToast;
+    window.updateNavbar = updateNavbar;
 });
