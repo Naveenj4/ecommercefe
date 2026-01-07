@@ -1,0 +1,24 @@
+/* static-site/css/track-order.css */
+.tracking-stepper {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.tracking-step {
+    position: relative;
+    padding-bottom: 2rem;
+}
+
+.tracking-step::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--slate-100);
+}
+
+.tracking-step:last-child::before {
+    display: none;
+}

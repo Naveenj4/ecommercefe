@@ -1,0 +1,52 @@
+/* static-site/css/profile.css */
+.profile-sidebar {
+    background: #fff;
+    border-radius: 2rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.profile-nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 1rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    color: var(--slate-600);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.profile-nav-btn:hover {
+    background-color: var(--slate-50);
+}
+
+.profile-nav-btn.active {
+    background-color: var(--brand-50);
+    color: var(--brand-600);
+}
+
+.order-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-processing {
+    background-color: var(--brand-100);
+    color: var(--brand-600);
+}
+
+.badge-shipped {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.badge-delivered {
+    background-color: #dcfce7;
+    color: #16a34a;
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success - Organico</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/order-success.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                            500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d'
+                        }
+                    },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans antialiased text-slate-800">
+    <div id="navbar-placeholder"></div>
+
+    <main class="flex-grow pt-28 pb-16">
+        <div class="container">
+            <!-- Progress Bar -->
+            <div id="checkout-progress-container"></div>
+
+            <div class="success-card shadow-2xl shadow-brand-100 border border-brand-100">
+                <div class="check-container">
+                    <i data-lucide="check-circle-2" class="w-12 h-12"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-slate-900 mb-2">Order Confirmed!</h1>
+                <p class="text-slate-500 mb-8">Thank you for shopping with Organico. Your order has been placed
+                    successfully.</p>
+
+                <div class="mb-8">
+                    <p class="text-xs text-slate-400 uppercase tracking-widest mb-2 font-bold">Order ID</p>
+                    <span id="order-id-display" class="order-id">ORD-000000</span>
+                </div>
+
+                <div class="space-y-4">
+                    <a href="track-order.html" class="btn-primary w-full flex items-center justify-center gap-2 py-4">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                        Track Order
+                    </a>
+                    <a href="shop.html" class="block text-brand-600 font-bold hover:underline">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="module">
+        import { renderCheckoutProgress } from './js/components.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressContainer = document.getElementById('checkout-progress-container');
+            if (progressContainer) progressContainer.innerHTML = renderCheckoutProgress('success');
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('id');
+            if (orderId) {
+                document.getElementById('order-id-display').innerText = orderId;
+            }
+            if (window.lucide) window.lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>

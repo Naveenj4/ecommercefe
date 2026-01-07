@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Organico</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                            500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d'
+                        }
+                    },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans antialiased text-slate-800">
+    <div id="navbar-placeholder"></div>
+
+    <main class="flex-grow pt-28 pb-16">
+        <div class="container">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar -->
+                <aside class="w-full lg:w-80 shrink-0">
+                    <div class="profile-sidebar space-y-6">
+                        <div class="flex items-center gap-4 py-4">
+                            <div class="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center text-brand-600 text-2xl font-bold"
+                                id="user-initial">U</div>
+                            <div>
+                                <h2 class="text-xl font-bold" id="user-name">User Name</h2>
+                                <p class="text-slate-400 text-sm" id="user-email">user@example.com</p>
+                            </div>
+                        </div>
+
+                        <nav class="space-y-2">
+                            <button class="profile-nav-btn active" data-tab="profile">
+                                <i data-lucide="user" class="w-5 h-5"></i>
+                                My Profile
+                            </button>
+                            <button class="profile-nav-btn" data-tab="orders">
+                                <i data-lucide="package" class="w-5 h-5"></i>
+                                My Orders
+                            </button>
+                            <button class="profile-nav-btn" data-tab="wishlist"
+                                onclick="window.location.href='wishlist.html'">
+                                <i data-lucide="heart" class="w-5 h-5"></i>
+                                Wishlist
+                            </button>
+                            <button class="profile-nav-btn text-red-500 hover:bg-red-50" id="logout-btn">
+                                <i data-lucide="log-out" class="w-5 h-5"></i>
+                                Logout
+                            </button>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="flex-1">
+                    <!-- Profile Section -->
+                    <div id="profile-section" class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+                        <h2 class="text-2xl font-bold mb-8">Account Details</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <label
+                                    class="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Member
+                                    Since</label>
+                                <p class="text-lg font-bold text-slate-800">January 2024</p>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Account
+                                    Status</label>
+                                <p class="text-lg font-bold text-brand-600">Active - Premium</p>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label
+                                    class="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Primary
+                                    Address</label>
+                                <p class="text-slate-600">123 Green Valley St, Apt 4B, Organicostore, CA 90210</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Section -->
+                    <div id="orders-section" class="hidden space-y-4">
+                        <h2 class="text-2xl font-bold mb-6 px-4">Order History</h2>
+                        <div id="orders-list" class="space-y-4">
+                            <!-- Injected -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/profile.js"></script>
+</body>
+
+</html>

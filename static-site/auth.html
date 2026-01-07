@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Signup - Organico</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                            500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d'
+                        }
+                    },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans antialiased text-slate-800">
+    <div id="navbar-placeholder"></div>
+
+    <main class="flex-grow pt-28 pb-16">
+        <div class="container">
+            <div class="auth-container">
+                <div class="flex mb-8">
+                    <button id="login-tab" class="auth-tab active">Login</button>
+                    <button id="signup-tab" class="auth-tab">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-6">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-slate-900">Welcome Back</h2>
+                        <p class="text-slate-500">Sign in to your account to continue</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-2">Email Address</label>
+                            <input type="email" id="login-email"
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all"
+                                placeholder="name@example.com" required>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-sm font-semibold text-slate-600">Password</label>
+                                <a href="#" class="text-xs text-brand-600 font-bold hover:underline">Forgot?</a>
+                            </div>
+                            <input type="password" id="login-password"
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all"
+                                placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full py-4 shadow-xl shadow-brand-200">Sign In</button>
+                </form>
+
+                <!-- Signup Form (Hidden by default) -->
+                <form id="signup-form" class="hidden space-y-6">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-slate-900">Create Account</h2>
+                        <p class="text-slate-500">Join Organico for a healthier lifestyle</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-2">Full Name</label>
+                            <input type="text" id="signup-name"
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all"
+                                placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-2">Email Address</label>
+                            <input type="email" id="signup-email"
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all"
+                                placeholder="name@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-2">Password</label>
+                            <input type="password" id="signup-password"
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-200 focus:border-brand-500 outline-none transition-all"
+                                placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-500 text-center">By creating an account, you agree to our <a href="#"
+                            class="underline">Terms</a> and <a href="#" class="underline">Privacy Policy</a>.</p>
+
+                    <button type="submit" class="btn-primary w-full py-4 shadow-xl shadow-brand-200">Create
+                        Account</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/auth.js"></script>
+</body>
+
+</html>

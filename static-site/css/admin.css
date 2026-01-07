@@ -1,0 +1,110 @@
+/* static-site/css/admin.css */
+.admin-layout {
+    display: flex;
+    min-h-screen;
+    background-color: var(--slate-50);
+}
+
+.admin-sidebar {
+    width: 280px;
+    background-color: var(--brand-900);
+    color: #fff;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    color: var(--brand-100);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.admin-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.admin-nav-link.active {
+    background-color: var(--brand-600);
+    color: #fff;
+}
+
+.admin-header {
+    background: #fff;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--slate-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid var(--slate-100);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 1rem;
+    color: var(--slate-400);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+.admin-table tr {
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+.admin-table tr:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.admin-table td {
+    padding: 1rem;
+    border-top: 1px solid var(--slate-50);
+}
+
+.admin-table tr td:first-child {
+    border-radius: 1rem 0 0 1rem;
+}
+
+.admin-table tr td:last-child {
+    border-radius: 0 1rem 1rem 0;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    items-center: center;
+    justify-center: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 2rem;
+    padding: 2.5rem;
+    max-height: 90vh;
+    overflow-y: auto;
+}

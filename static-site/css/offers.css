@@ -1,0 +1,12 @@
+/* static-site/css/offers.css */
+.offer-card {
+    border: 2px dashed var(--brand-200);
+    border-radius: 2rem;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.offer-card:hover {
+    border-color: var(--brand-500);
+    background-color: var(--brand-50);
+}

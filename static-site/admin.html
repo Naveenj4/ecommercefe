@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Organico</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                            500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d'
+                        }
+                    },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 font-sans antialiased text-slate-800">
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar hidden lg:flex flex-col">
+            <div class="p-8">
+                <div class="flex items-center gap-3 text-2xl font-black mb-8">
+                    <div
+                        class="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-brand-600 shadow-lg">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                    </div>
+                    <span>Organico</span>
+                </div>
+
+                <nav class="space-y-2">
+                    <button class="admin-nav-link active w-full" data-tab="dashboard">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+                    </button>
+                    <button class="admin-nav-link w-full" data-tab="products">
+                        <i data-lucide="package" class="w-5 h-5"></i> Products
+                    </button>
+                    <button class="admin-nav-link w-full" data-tab="stock">
+                        <i data-lucide="box" class="w-5 h-5"></i> Stock
+                    </button>
+                    <button class="admin-nav-link w-full" data-tab="categories">
+                        <i data-lucide="layers" class="w-5 h-5"></i> Categories
+                    </button>
+                    <button class="admin-nav-link w-full" data-tab="offers">
+                        <i data-lucide="tag" class="w-5 h-5"></i> Offers
+                    </button>
+                    <button class="admin-nav-link w-full" data-tab="combos">
+                        <i data-lucide="gift" class="w-5 h-5"></i> Combos
+                    </button>
+                    <button class="admin-nav-link w-full" data-tab="orders">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i> Orders
+                    </button>
+                    <button class="admin-nav-link w-full" data-tab="customers">
+                        <i data-lucide="users" class="w-5 h-5"></i> Customers
+                    </button>
+                    <button class="admin-nav-link w-full" data-tab="settings">
+                        <i data-lucide="settings" class="w-5 h-5"></i> Settings
+                    </button>
+                </nav>
+            </div>
+
+            <div class="mt-auto p-8 border-t border-white/10">
+                <a href="index.html" class="admin-nav-link p-0 hover:bg-transparent text-slate-400">
+                    <i data-lucide="home" class="w-5 h-5"></i> Back to Store
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col h-screen overflow-hidden">
+            <header class="admin-header">
+                <div>
+                    <h1 class="text-xl font-bold" id="tab-title">Dashboard</h1>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-widest" id="tab-subtitle">Welcome
+                        back, Admin</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="p-2 bg-slate-100 rounded-full text-slate-500 hover:bg-slate-200 transition-colors">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="w-10 h-10 bg-brand-600 rounded-full flex items-center justify-center text-white font-bold shadow-md shadow-brand-200">
+                            A</div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-8">
+                <!-- Dashboard Tab -->
+                <div id="tab-dashboard" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="stat-card">
+                            <div
+                                class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-4">
+                                <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-slate-500 text-sm font-bold mb-1">Total Revenue</h3>
+                            <p class="text-3xl font-black">₹45,230</p>
+                        </div>
+                        <div class="stat-card">
+                            <div
+                                class="w-12 h-12 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mb-4">
+                                <i data-lucide="package" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-slate-500 text-sm font-bold mb-1">Total Products</h3>
+                            <p class="text-3xl font-black" id="stat-products">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <div
+                                class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mb-4">
+                                <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-slate-500 text-sm font-bold mb-1">Total Orders</h3>
+                            <p class="text-3xl font-black" id="stat-orders">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <div
+                                class="w-12 h-12 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mb-4">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-slate-500 text-sm font-bold mb-1">Total Customers</h3>
+                            <p class="text-3xl font-black">1,240</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div id="tab-products" class="hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-2xl font-bold">Manage Products</h2>
+                        <button id="add-product-btn" class="btn-primary flex items-center gap-2">
+                            <i data-lucide="plus" class="w-5 h-5"></i> Add Product
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Rating</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-tbody">
+                                <!-- Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Stock Tab -->
+                <div id="tab-stock" class="hidden space-y-6">
+                    <h2 class="text-2xl font-bold">Stock Inventory</h2>
+                    <div class="overflow-x-auto">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Current Stock</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stock-tbody">
+                                <!-- Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Offers Tab -->
+                <div id="tab-offers" class="hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-2xl font-bold">Active Offers</h2>
+                        <button id="add-offer-btn" class="btn-primary flex items-center gap-2">
+                            <i data-lucide="plus" class="w-5 h-5"></i> New Offer
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="offers-grid">
+                        <!-- Injected -->
+                    </div>
+                </div>
+
+                <!-- Combos Tab -->
+                <div id="tab-combos" class="hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-2xl font-bold">Product Combos</h2>
+                        <button id="add-combo-btn" class="btn-primary flex items-center gap-2">
+                            <i data-lucide="plus" class="w-5 h-5"></i> Create Combo
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="combos-grid">
+                        <!-- Injected -->
+                    </div>
+                </div>
+
+                <!-- Customers Tab -->
+                <div id="tab-customers" class="hidden space-y-6">
+                    <h2 class="text-2xl font-bold">Customer Management</h2>
+                    <div class="overflow-x-auto">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Total Orders</th>
+                                    <th>Joined Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-tbody">
+                                <!-- Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="tab-settings" class="hidden space-y-6">
+                    <h2 class="text-2xl font-bold">Store Settings</h2>
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 max-w-2xl">
+                        <div class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-600 mb-2">Store Name</label>
+                                    <input type="text" class="form-input" value="Organico">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-600 mb-2">Store Email</label>
+                                    <input type="email" class="form-input" value="hello@organicostore.com">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-600 mb-2">Tax Rate (%)</label>
+                                <input type="number" class="form-input" value="5">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-600 mb-2">Support Currency</label>
+                                <select class="form-input">
+                                    <option value="INR">INR (₹)</option>
+                                    <option value="USD">USD ($)</option>
+                                </select>
+                            </div>
+                            <button class="btn-primary px-8">Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal-backdrop hidden">
+        <div class="modal-content">
+            <h2 class="text-2xl font-bold mb-6" id="product-modal-title">Add New Product</h2>
+            <form id="product-form" class="space-y-4">
+                <input type="hidden" id="edit-id">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2">Name</label>
+                        <input type="text" id="p-name" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2">Category</label>
+                        <select id="p-category" class="form-input" required>
+                            <!-- Injected -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2">Price (₹)</label>
+                        <input type="number" id="p-price" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2">Original Price (₹)</label>
+                        <input type="number" id="p-original" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2">Weight</label>
+                        <input type="text" id="p-weight" class="form-input" placeholder="e.g. 1kg" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2">Image URL</label>
+                        <input type="text" id="p-image" class="form-input" value="https://placehold.co/400" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-600 mb-2">Description</label>
+                    <textarea id="p-description" class="form-input" rows="3" required></textarea>
+                </div>
+                <div class="flex gap-4 pt-6">
+                    <button type="button" class="btn-secondary flex-1" onclick="window.closeModals()">Cancel</button>
+                    <button type="submit" class="btn-primary flex-1">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>

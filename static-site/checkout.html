@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Organico</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                            500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d'
+                        }
+                    },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans antialiased text-slate-800">
+    <div id="navbar-placeholder"></div>
+
+    <main class="flex-grow pt-28 pb-16">
+        <div class="container">
+            <!-- Progress Bar -->
+            <div id="checkout-progress-container"></div>
+
+            <h1 class="text-3xl font-bold text-slate-900 mb-8 text-center md:text-left">Checkout</h1>
+
+            <form id="checkout-form" class="checkout-grid">
+                <!-- Left: Forms -->
+                <div class="space-y-6">
+                    <!-- Delivery Address -->
+                    <div class="step-card">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="step-number">1</div>
+                            <h2 class="text-xl font-bold">Delivery Address</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-input" placeholder="e.g. John" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-input" placeholder="e.g. Doe" required>
+                            </div>
+                            <div class="form-group md:col-span-2">
+                                <label class="form-label">Street Address</label>
+                                <input type="text" class="form-input" placeholder="House number and street name"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">City</label>
+                                <input type="text" class="form-input" placeholder="City" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Pincode</label>
+                                <input type="text" class="form-input" placeholder="Pincode" required>
+                            </div>
+                            <div class="form-group md:col-span-2">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-input" placeholder="e.g. +91 98765 43210" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="step-card">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="step-number">2</div>
+                            <h2 class="text-xl font-bold">Payment Method</h2>
+                        </div>
+                        <div class="space-y-3" id="payment-options">
+                            <label class="payment-option active">
+                                <input type="radio" name="payment" value="cod" checked class="hidden">
+                                <div
+                                    class="w-6 h-6 rounded-full border-2 border-brand-500 flex items-center justify-center">
+                                    <div class="w-3 h-3 bg-brand-500 rounded-full"></div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold">Cash on Delivery</h3>
+                                    <p class="text-xs text-slate-500">Pay when you receive the order</p>
+                                </div>
+                                <i data-lucide="banknote" class="w-6 h-6 text-slate-400"></i>
+                            </label>
+
+                            <label class="payment-option opacity-50 cursor-not-allowed">
+                                <input type="radio" name="payment" value="online" disabled class="hidden">
+                                <div class="w-6 h-6 rounded-full border-2 border-slate-300"></div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold">Credit/Debit Card (Coming Soon)</h3>
+                                    <p class="text-xs text-slate-500">Secure online payment</p>
+                                </div>
+                                <i data-lucide="credit-card" class="w-6 h-6 text-slate-400"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Summary -->
+                <div class="lg:sticky lg:top-24 h-fit">
+                    <div class="bg-white rounded-3xl p-6 shadow-lg border border-slate-100">
+                        <h2 class="text-xl font-bold mb-6">Order Summary</h2>
+                        <div id="order-items" class="space-y-4 mb-6 max-h-60 overflow-y-auto pr-2">
+                            <!-- Items Injected -->
+                        </div>
+
+                        <div class="space-y-4 py-4 border-t border-slate-100">
+                            <div class="flex justify-between text-slate-600">
+                                <span>Subtotal</span>
+                                <span id="summary-subtotal" class="font-bold">₹0</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>Shipping</span>
+                                <span id="summary-shipping" class="font-bold">₹0</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600 border-t border-slate-100 pt-4">
+                                <span class="text-lg font-bold">Total</span>
+                                <span id="summary-total" class="text-2xl font-bold text-brand-600">₹0</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full py-4 mt-4 shadow-xl shadow-brand-200">
+                            Place Order
+                        </button>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <p class="text-slate-400 text-sm">
+                            By placing your order, you agree to Organico's<br>
+                            <a href="#" class="underline">Terms of Use</a> and <a href="#" class="underline">Privacy
+                                Policy</a>
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/checkout.js"></script>
+</body>
+
+</html>

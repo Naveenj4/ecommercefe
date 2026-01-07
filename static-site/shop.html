@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Organico</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                            500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d'
+                        }
+                    },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans antialiased text-slate-800">
+    <div id="navbar-placeholder"></div>
+
+    <main class="flex-grow pt-28 pb-16">
+        <div class="container">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Filters (Desktop) -->
+                <aside class="hidden lg:block w-64 shrink-0">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 filter-sidebar">
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-xl font-bold text-slate-900">Filters</h2>
+                            <button id="clear-filters"
+                                class="text-xs font-bold text-brand-600 hover:underline uppercase tracking-wider">Reset</button>
+                        </div>
+
+                        <div class="space-y-8">
+                            <!-- Categories -->
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Categories
+                                </h3>
+                                <div id="categories-list" class="space-y-1">
+                                    <!-- Injected via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Price Range -->
+                            <div>
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Price Range
+                                </h3>
+                                <div class="px-2">
+                                    <input type="range" id="price-range" min="100" max="2000" step="50" value="2000"
+                                        class="w-full accent-brand-600 cursor-pointer">
+                                    <div class="flex justify-between mt-3 text-sm font-bold text-slate-700">
+                                        <span>₹100</span>
+                                        <span id="price-display">₹2000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="flex-1">
+                    <!-- Top Bar -->
+                    <div
+                        class="flex justify-between items-center mb-6 gap-4 bg-white px-6 py-4 rounded-3xl shadow-sm border border-slate-100">
+                        <div class="flex items-center gap-4">
+                            <button class="lg:hidden p-2 bg-brand-50 text-brand-600 rounded-xl" id="open-filters">
+                                <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                            </button>
+                            <p class="text-slate-500 font-medium hidden sm:block" id="results-count">Showing all
+                                products</p>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-bold text-slate-400 shrink-0 hidden md:block">Sort By:</span>
+                            <select id="sort-select"
+                                class="px-4 py-2 bg-slate-50 border-none rounded-xl text-sm font-bold text-slate-700 outline-none focus:ring-2 focus:ring-brand-100">
+                                <option value="featured">Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Top Rated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Grid -->
+                    <div id="product-grid" class="product-grid">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <!-- empty state -->
+                    <div id="empty-state" class="hidden py-32 text-center bg-white rounded-3xl border border-slate-100">
+                        <div
+                            class="w-24 h-24 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="search-x" class="w-12 h-12"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">No results found</h3>
+                        <p class="text-slate-500 max-w-xs mx-auto mb-8">We couldn't find any products matching your
+                            current filters.</p>
+                        <button onclick="document.getElementById('clear-filters').click()"
+                            class="bg-brand-600 text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-brand-100">Clear
+                            All Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Filter Drawer -->
+            <div class="drawer-overlay" id="drawer-overlay"></div>
+            <div class="filter-drawer p-6 flex flex-col" id="filter-drawer">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-2xl font-bold text-slate-900">Filters</h2>
+                    <button id="close-filters" class="p-2 hover:bg-slate-100 rounded-full">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <div class="flex-grow space-y-10 overflow-y-auto">
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Categories</h3>
+                        <div id="mobile-categories-list" class="space-y-2">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Price Range</h3>
+                        <div class="px-2">
+                            <input type="range" id="mobile-price-range" min="100" max="2000" step="50" value="2000"
+                                class="w-full accent-brand-600 cursor-pointer">
+                            <div class="flex justify-between mt-3 text-sm font-bold text-slate-700">
+                                <span>₹100</span>
+                                <span id="mobile-price-display">₹2000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-slate-100 flex gap-4">
+                    <button class="flex-1 py-4 bg-slate-100 text-slate-800 rounded-2xl font-bold"
+                        onclick="document.getElementById('clear-filters').click(); document.getElementById('close-filters').click();">Clear</button>
+                    <button class="flex-1 py-4 bg-brand-600 text-white rounded-2xl font-bold shadow-lg shadow-brand-100"
+                        id="apply-filters">Apply Results</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/shop.js"></script>
+</body>
+
+</html>

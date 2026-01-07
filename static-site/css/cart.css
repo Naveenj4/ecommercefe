@@ -1,0 +1,47 @@
+/* static-site/css/cart.css */
+.cart-item {
+    transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+    background-color: var(--slate-50);
+}
+
+.checkout-summary {
+    position: sticky;
+    top: 6rem;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--slate-200);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.qty-btn {
+    padding: 0.5rem;
+    color: var(--slate-500);
+    transition: all 0.3s ease;
+}
+
+.qty-btn:hover {
+    background-color: var(--slate-100);
+    color: var(--brand-600);
+}
+
+.coupon-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--slate-300);
+    border-radius: 0.75rem;
+    background-color: var(--slate-50);
+    transition: all 0.3s ease;
+}
+
+.coupon-input:focus {
+    outline: none;
+    border-color: var(--brand-500);
+    background-color: #fff;
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - Organico</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/wishlist.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80',
+                            500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d'
+                        }
+                    },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans antialiased text-slate-800">
+    <div id="navbar-placeholder"></div>
+
+    <main class="flex-grow pt-28 pb-16">
+        <div class="container">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar -->
+                <aside class="w-full lg:w-80 shrink-0">
+                    <div class="profile-sidebar space-y-6">
+                        <div class="flex items-center gap-4 py-4">
+                            <div class="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center text-brand-600 text-2xl font-bold"
+                                id="user-initial">U</div>
+                            <div>
+                                <h2 class="text-xl font-bold" id="user-name">User Name</h2>
+                                <p class="text-slate-400 text-sm" id="user-email">user@example.com</p>
+                            </div>
+                        </div>
+
+                        <nav class="space-y-2">
+                            <button class="profile-nav-btn" onclick="window.location.href='profile.html'">
+                                <i data-lucide="user" class="w-5 h-5"></i>
+                                My Profile
+                            </button>
+                            <button class="profile-nav-btn" onclick="window.location.href='profile.html#orders'">
+                                <i data-lucide="package" class="w-5 h-5"></i>
+                                My Orders
+                            </button>
+                            <button class="profile-nav-btn active">
+                                <i data-lucide="heart" class="w-5 h-5"></i>
+                                Wishlist
+                            </button>
+                            <button class="profile-nav-btn text-red-500 hover:bg-red-50" id="logout-btn">
+                                <i data-lucide="log-out" class="w-5 h-5"></i>
+                                Logout
+                            </button>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h1 class="text-3xl font-bold text-slate-900">My Wishlist</h1>
+                            <p class="text-slate-500" id="wishlist-count">0 items saved</p>
+                        </div>
+                        <a href="shop.html" class="text-brand-600 font-bold hover:underline">Continue Shopping</a>
+                    </div>
+
+                    <div id="wishlist-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="wishlist-empty"
+                        class="hidden text-center py-20 bg-white rounded-3xl shadow-sm border border-slate-100">
+                        <div
+                            class="w-24 h-24 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500">
+                            <i data-lucide="heart" class="w-12 h-12"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold mb-2">Your wishlist is empty</h2>
+                        <p class="text-slate-500 mb-8">Save your favorite organic products to buy them later.</p>
+                        <a href="shop.html" class="btn-primary inline-flex items-center gap-2">
+                            Start Exploring
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script type="module" src="js/common.js"></script>
+    <script type="module" src="js/wishlist.js"></script>
+</body>
+
+</html>
